@@ -1,0 +1,471 @@
+{
+ "score": {
+  "events": 158,
+  "counts": {
+   "pad": 10,
+   "bass": 20,
+   "kick": 20,
+   "hat": 40,
+   "snare": 20,
+   "arp": 48
+  },
+  "beats": 40
+ },
+ "cues": {
+  "scenes": 5,
+  "bars": 5,
+  "karaoke": 12
+ },
+ "verify_mode": {
+  "frames": 900,
+  "fps": 30,
+  "durationMs": 30000,
+  "bpm": 80,
+  "beats": 40,
+  "scenes": 5,
+  "bars": 5,
+  "corr": 0.9641,
+  "maxPeakOffsetMs": 16.67,
+  "aggHash": "39a81b04",
+  "lumMean": 0.1347,
+  "rmsMean": 0.4288,
+  "lumMin": 0.0833,
+  "lumMax": 0.1819,
+  "aggHash_run2": "39a81b04"
+ },
+ "frames": {
+  "t3000": {
+   "similarity": 1.0,
+   "same_size": true
+  },
+  "t9000": {
+   "similarity": 1.0,
+   "same_size": true
+  },
+  "t15000": {
+   "similarity": 1.0,
+   "same_size": true
+  },
+  "t21000": {
+   "similarity": 1.0,
+   "same_size": true
+  },
+  "t27000": {
+   "similarity": 1.0,
+   "same_size": true
+  }
+ },
+ "interactions": {
+  "play_pause": {
+   "t_after_0.6s": 599.9,
+   "paused": [
+    599.9,
+    599.9
+   ],
+   "ok": true
+  }
+ },
+ "screenshots": {
+  "shot_1440.png": {
+   "width": 1440,
+   "height": 900,
+   "scrollWidth": 1440,
+   "innerWidth": 1440,
+   "gray_stddev": 31.81,
+   "rendered": true
+  },
+  "shot_768.png": {
+   "width": 768,
+   "height": 1024,
+   "scrollWidth": 768,
+   "innerWidth": 768,
+   "gray_stddev": 32.68,
+   "rendered": true
+  },
+  "shot_390.png": {
+   "width": 390,
+   "height": 844,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "gray_stddev": 38.72,
+   "rendered": true
+  }
+ },
+ "checks": [
+  {
+   "name": "layout: all 32 required paths exist",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "docs: README line 1 names scenario/subtopic/difficulty/order (#03505)",
+   "ok": true,
+   "detail": "# 星港电台 · 30 秒字幕条程序化视频 — Visual Coding 题包（代码生成视频 · 字幕条 · 中等 · #03505）"
+  },
+  {
+   "name": "docs: brief.md names 场景/子题/难度/题号 + R1..R11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: rubric.md has V1-V5, F1-F6, Q1-Q7 and reverse checks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: PROVENANCE.md states MIT, training/eval/derivative permission, no third-party assets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: LICENSE is MIT",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: ACCEPTANCE.md quotes the current verify total 73/73",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: no leftover words from other task packages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: solution/README.md maps R1..R11 to implementation rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: input specs describe 5 caption bars and ?verify=1 contract",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "score: bpm 80 / bars 10 / beat 0.75 / bar 3.0 / duration 30.0 / key D minor / seed 20261231",
+   "ok": true,
+   "detail": "{'title': '星港电台 · 深夜频率', 'bpm': 80, 'bars': 10, 'beats_per_bar': 4, 'beat_sec': 0.75, 'bar_sec': 3.0, 'duration_sec': 30.0, 'seed': 20261231, 'progression': ['Dm', 'Bb', 'F', 'C', 'Dm', 'Bb', 'F', 'C', 'Gm', 'A'], 'key': 'D minor', 'note': 'all pitches are fixed MIDI numbers; no randomness'}"
+  },
+  {
+   "name": "score: 40 beats at k*0.75 s",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "score: event counts pad 10 / bass 20 / kick 20 / snare 20 / hat 40 / arp 48",
+   "ok": true,
+   "detail": "{'pad': 10, 'bass': 20, 'kick': 20, 'hat': 40, 'snare': 20, 'arp': 48}"
+  },
+  {
+   "name": "score: 158 events, all 0 <= t < 30 and end <= 30",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "score: progression has 10 chords Dm Bb F C x2 + Gm A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "score: pad events carry 3 MIDI notes each",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "score: arp notes all in 60..96",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "score: events sorted by (t, type-order)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "score: kicks on beats 0/2, snares on beats 1/3 (20 each)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cues: 5 scenes x 6.0 s contiguous covering 0..30",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cues: 5 caption bars, ids 1..5, scene order ident/host/now/caller/signoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cues: every bar in/out inside its own 6 s scene (t_out + exit <= scene end)",
+   "ok": true,
+   "detail": "[(0.45, 5.55, 0.35), (6.45, 11.55, 0.35), (12.45, 17.55, 0.35), (18.45, 23.55, 0.35), (24.45, 29.35, 0.45)]"
+  },
+  {
+   "name": "cues: bar rects inside 960x540 and above the spectrum zone (bottom <= 476)",
+   "ok": true,
+   "detail": "[[64, 364, 640, 96], [64, 356, 500, 110], [64, 360, 760, 100], [64, 346, 800, 124], [170, 364, 620, 100]]"
+  },
+  {
+   "name": "cues: enter 0.45 s for all bars, exit 0.35 s (signoff 0.45 s)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cues: karaoke = 12 units spelling the caller sentence, times non-decreasing, on the 0.375 s grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cues: karaoke starts after bar enter, ends before t_out, punctuation shares the previous hanzi time",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cues: accents are 6-digit hex, bar accent equals its scene accent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cues: meta dial 96.5 MHz in 88..108, scene_sec 6.0, scenes 5, seed 20261231, bpm 80",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "data.js mirrors score.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "data.js mirrors cue-sheet.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "static: solution has zero http(s) references",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "markup: lang=zh-CN, viewport meta, canvas aria-label, 3 layer chips, no inline handlers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "css: :focus-visible and prefers-reduced-motion rules present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "verify mode produced a result",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "verify: frames == 900, fps == 30",
+   "ok": true,
+   "detail": "{'frames': 900, 'fps': 30, 'durationMs': 30000, 'bpm': 80, 'beats': 40, 'scenes': 5, 'bars': 5, 'corr': 0.9641, 'maxPeakOffsetMs': 16.67, 'aggHash': '39a81b04', 'lumMean': 0.1347, 'rmsMean': 0.4288, 'lumMin': 0.0833, 'lumMax': 0.1819}"
+  },
+  {
+   "name": "verify: durationMs == 30000, bpm 80, beats 40, scenes 5, bars 5",
+   "ok": true,
+   "detail": "{'frames': 900, 'fps': 30, 'durationMs': 30000, 'bpm': 80, 'beats': 40, 'scenes': 5, 'bars': 5, 'corr': 0.9641, 'maxPeakOffsetMs': 16.67, 'aggHash': '39a81b04', 'lumMean': 0.1347, 'rmsMean': 0.4288, 'lumMin': 0.0833, 'lumMax': 0.1819}"
+  },
+  {
+   "name": "verify: visual-energy vs audio-RMS correlation >= 0.85",
+   "ok": true,
+   "detail": "0.9641"
+  },
+  {
+   "name": "verify: every beat's energy peak within 33.34 ms of the beat grid",
+   "ok": true,
+   "detail": "16.67"
+  },
+  {
+   "name": "verify: aggHash is 8 hex chars",
+   "ok": true,
+   "detail": "39a81b04"
+  },
+  {
+   "name": "verify: mean luminance in a sane range (0.05..0.6)",
+   "ok": true,
+   "detail": "0.1347"
+  },
+  {
+   "name": "verify: second pass aggHash identical (deterministic)",
+   "ok": true,
+   "detail": "('39a81b04', '39a81b04')"
+  },
+  {
+   "name": "audio proxy: MVVIS.audioRms(t) equals independent Python replica at 6 sample times",
+   "ok": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "signal proxy: MVVIS.bandEnv(k,t,levels(t)) equals independent Python replica (6x3 samples)",
+   "ok": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "timeline: sceneIndexAt(t) equals Python replica at 9 boundary times",
+   "ok": true,
+   "detail": "([0, 0, 1, 1, 2, 3, 4, 4, 4], [0, 0, 1, 1, 2, 3, 4, 4, 4])"
+  },
+  {
+   "name": "timeline: barState(t) phase/progress/easing equals Python replica (5 bars x 5 samples)",
+   "ok": true,
+   "detail": "2.3647750424515834e-14"
+  },
+  {
+   "name": "karaoke: highlighted unit count equals Python replica at 8 sample times",
+   "ok": true,
+   "detail": "([0, 0, 1, 1, 2, 6, 12, 12], [0, 0, 1, 1, 2, 6, 12, 12])"
+  },
+  {
+   "name": "ticker: offset == (t*64) mod period (period 300..900 px) at 5 sample times",
+   "ok": true,
+   "detail": "(530, [0, 80, 480, 260.08000000000004, 323.5999999999999], [0.0, 80.0, 480.0, 260.08000000000004, 323.5999999999999])"
+  },
+  {
+   "name": "frame t=3000 ms: 960x540 and pixel similarity >= 0.985",
+   "ok": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "frame t=9000 ms: 960x540 and pixel similarity >= 0.985",
+   "ok": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "frame t=15000 ms: 960x540 and pixel similarity >= 0.985",
+   "ok": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "frame t=21000 ms: 960x540 and pixel similarity >= 0.985",
+   "ok": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "frame t=27000 ms: 960x540 and pixel similarity >= 0.985",
+   "ok": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "interaction: play advances t in real time, pause freezes",
+   "ok": true,
+   "detail": "{'t_after_0.6s': 599.9, 'paused': [599.9, 599.9], 'ok': True}"
+  },
+  {
+   "name": "interaction: scrub to 12000 -> t=12000, timecode 12.000s",
+   "ok": true,
+   "detail": "{'t': 12000, 'tc': '12.000s'}"
+  },
+  {
+   "name": "interaction: layer chip '字幕条' toggles flag, aria-pressed and frame hash",
+   "ok": true,
+   "detail": "{'flag': False, 'pressed': 'false', 'h0': '3ac67088', 'h1': 'ff23be4d'}"
+  },
+  {
+   "name": "interaction: layer chip '刻度滚条' toggles flag, aria-pressed and frame hash",
+   "ok": true,
+   "detail": "{'flag': False, 'pressed': 'false', 'h0': '3ac67088', 'h1': '1f4943ea'}"
+  },
+  {
+   "name": "interaction: layer chip '信号层' toggles flag, aria-pressed and frame hash",
+   "ok": true,
+   "detail": "{'flag': False, 'pressed': 'false', 'h0': '3ac67088', 'h1': '130dda87'}"
+  },
+  {
+   "name": "interaction: mute button toggles muted + aria-pressed",
+   "ok": true,
+   "detail": "{'muted': True, 'pressed': 'true'}"
+  },
+  {
+   "name": "interaction: Space toggles playing",
+   "ok": true,
+   "detail": "{'after': True, 'after2': False}"
+  },
+  {
+   "name": "interaction: ArrowRight +100 ms, ArrowLeft -100 ms",
+   "ok": true,
+   "detail": "{'right': 13600, 'left': 13500}"
+  },
+  {
+   "name": "interaction: replay resets t and starts playing",
+   "ok": true,
+   "detail": "({'playing': True, 't': 0}, {'playing': True, 't': 366.6399999999999})"
+  },
+  {
+   "name": "interaction: WebAudio supported in this browser and export entry present",
+   "ok": true,
+   "detail": "(True, True)"
+  },
+  {
+   "name": "interaction: ?t clamps to [0,30000] (99999 -> 30000, -500 -> 0)",
+   "ok": true,
+   "detail": "(30000, 0)"
+  },
+  {
+   "name": "interaction: ?clean=1 hides topbar/hud/footer (canvas only)",
+   "ok": true,
+   "detail": "{'clean': True, 'top': 'none', 'hud': 'none', 'foot': 'none'}"
+  },
+  {
+   "name": "diag: console errors == 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "diag: resources only from 127.0.0.1 (no CDN)",
+   "ok": true,
+   "detail": "{'127.0.0.1': 5}"
+  },
+  {
+   "name": "diag: counts events 158 / beats 40 / bars 10 / scenes 5 / cueBars 5 / karaoke 12 and canvas 960x540",
+   "ok": true,
+   "detail": "{'events': 158, 'beats': 40, 'bars': 10, 'scenes': 5, 'cueBars': 5, 'karaoke': 12}"
+  },
+  {
+   "name": "viewport 1440x900: no horizontal overflow",
+   "ok": true,
+   "detail": "(1440, 1440)"
+  },
+  {
+   "name": "viewport 1440x900: screenshot rendered (not blank)",
+   "ok": true,
+   "detail": "((1440, 900), 31.81)"
+  },
+  {
+   "name": "viewport 768x1024: no horizontal overflow",
+   "ok": true,
+   "detail": "(768, 768)"
+  },
+  {
+   "name": "viewport 768x1024: screenshot rendered (not blank)",
+   "ok": true,
+   "detail": "((768, 1024), 32.68)"
+  },
+  {
+   "name": "viewport 390x844: no horizontal overflow",
+   "ok": true,
+   "detail": "(390, 390)"
+  },
+  {
+   "name": "viewport 390x844: screenshot rendered (not blank)",
+   "ok": true,
+   "detail": "((390, 844), 38.72)"
+  }
+ ],
+ "summary": {
+  "total": 73,
+  "passed": 73,
+  "failed": 0,
+  "all_passed": true
+ },
+ "environment": {
+  "python": "3.13.14",
+  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+ }
+}

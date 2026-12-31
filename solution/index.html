@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星港电台 · 30 秒字幕条程序化视频</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">FM</span>
+        <div>
+          <h1>星港电台 · 30 秒字幕条程序化视频</h1>
+          <p class="subtitle">80 BPM · 10 小节 · 40 拍 · 960×540 · 30 fps（900 帧）· 5 条字幕条 · Web Audio 实时合成 + Canvas 逐帧渲染</p>
+        </div>
+      </div>
+      <span class="pill">合成乐谱 · 无采样素材</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-card">
+      <div class="canvas-wrap">
+        <canvas id="stage" width="960" height="540" aria-label="星港电台字幕条视频画布"></canvas>
+      </div>
+      <div class="hud" id="hud" role="group" aria-label="播放控制">
+        <button type="button" class="btn" id="btn-play" aria-pressed="false">▶ 播放</button>
+        <button type="button" class="btn ghost" id="btn-replay">↺ 重播</button>
+        <input type="range" id="scrub" min="0" max="30000" step="10" value="0" aria-label="时间轴（毫秒）">
+        <output class="timecode" id="timecode" for="scrub">0.000s</output>
+        <button type="button" class="btn chip" id="btn-mute" aria-pressed="false">🔇 静音</button>
+        <span class="layers" role="group" aria-label="图层">
+          <button type="button" class="btn chip layer" data-layer="bars" aria-pressed="true">字幕条</button>
+          <button type="button" class="btn chip layer" data-layer="ticker" aria-pressed="true">刻度滚条</button>
+          <button type="button" class="btn chip layer" data-layer="signal" aria-pressed="true">信号层</button>
+        </span>
+        <button type="button" class="btn ghost" id="btn-export">导出 WebM</button>
+        <span class="status" id="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>星港电台 — 演示题参考实现。乐谱与字幕条调度表均由固定种子程序生成，音频在浏览器内实时合成（Web Audio），无任何采样、图片或第三方库。</p>
+  </footer>
+
+  <pre id="verify-out" hidden></pre>
+
+  <script src="data.js"></script>
+  <script src="visuals.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

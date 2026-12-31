@@ -1,0 +1,226 @@
+{
+ "meta": {
+  "title": "星港电台 · 深夜频率",
+  "station": "星港电台",
+  "station_en": "STAR HARBOR RADIO",
+  "dial": "96.5 MHz",
+  "dial_freq": 96.5,
+  "dial_min": 88,
+  "dial_max": 108,
+  "program": "星港夜航",
+  "episode": 42,
+  "host": "林听澜",
+  "host_role": "主持人",
+  "slot": "23:00–01:00",
+  "caller": "听众 07",
+  "scene_sec": 6.0,
+  "scenes": 5,
+  "seed": 20261231,
+  "bpm": 80,
+  "note": "all cue times are multiples of 0.375 s (half a beat at 80 BPM)"
+ },
+ "scenes": [
+  {
+   "index": 1,
+   "key": "ident",
+   "label": "台标条",
+   "t0": 0.0,
+   "t1": 6.0,
+   "accent": "#ffcf6e"
+  },
+  {
+   "index": 2,
+   "key": "host",
+   "label": "主持名牌条",
+   "t0": 6.0,
+   "t1": 12.0,
+   "accent": "#ff7a6b"
+  },
+  {
+   "index": 3,
+   "key": "now",
+   "label": "正在播出条",
+   "t0": 12.0,
+   "t1": 18.0,
+   "accent": "#5fd8e8"
+  },
+  {
+   "index": 4,
+   "key": "caller",
+   "label": "来电字幕条",
+   "t0": 18.0,
+   "t1": 24.0,
+   "accent": "#ffcf6e"
+  },
+  {
+   "index": 5,
+   "key": "signoff",
+   "label": "收台落版条",
+   "t0": 24.0,
+   "t1": 30.0,
+   "accent": "#c7b3ff"
+  }
+ ],
+ "bars": [
+  {
+   "id": 1,
+   "scene": 1,
+   "kind": "ident",
+   "tab": "台标",
+   "enter_mode": "wipe-left",
+   "exit_mode": "fade",
+   "t_in": 0.45,
+   "t_out": 5.55,
+   "enter": 0.45,
+   "exit": 0.35,
+   "rect": [
+    64,
+    364,
+    640,
+    96
+   ],
+   "accent": "#ffcf6e",
+   "title": "星港电台",
+   "sub": "STAR HARBOR RADIO · 96.5 MHz",
+   "badge": "FM 96.5"
+  },
+  {
+   "id": 2,
+   "scene": 2,
+   "kind": "host",
+   "tab": "主持",
+   "enter_mode": "slide-left",
+   "exit_mode": "fade",
+   "t_in": 6.45,
+   "t_out": 11.55,
+   "enter": 0.45,
+   "exit": 0.35,
+   "rect": [
+    64,
+    356,
+    500,
+    110
+   ],
+   "accent": "#ff7a6b",
+   "title": "林听澜",
+   "sub": "主持人 · HOST · 23:00–01:00",
+   "badge": "林"
+  },
+  {
+   "id": 3,
+   "scene": 3,
+   "kind": "now",
+   "tab": "正在播出",
+   "enter_mode": "drop",
+   "exit_mode": "fade",
+   "t_in": 12.45,
+   "t_out": 17.55,
+   "enter": 0.45,
+   "exit": 0.35,
+   "rect": [
+    64,
+    360,
+    760,
+    100
+   ],
+   "accent": "#5fd8e8",
+   "title": "星港夜航 · 第 42 期",
+   "sub": "STAR HARBOR NIGHT FLIGHT · EP.42",
+   "badge": "EP.42"
+  },
+  {
+   "id": 4,
+   "scene": 4,
+   "kind": "caller",
+   "tab": "来电",
+   "enter_mode": "grow-center",
+   "exit_mode": "fade",
+   "t_in": 18.45,
+   "t_out": 23.55,
+   "enter": 0.45,
+   "exit": 0.35,
+   "rect": [
+    64,
+    346,
+    800,
+    124
+   ],
+   "accent": "#ffcf6e",
+   "title": "今晚的港口，风有一点大。",
+   "sub": "听众 07 · 直播来电",
+   "badge": "CALLER 07",
+   "karaoke": [
+    {
+     "ch": "今",
+     "t": 19.5
+    },
+    {
+     "ch": "晚",
+     "t": 19.875
+    },
+    {
+     "ch": "的",
+     "t": 20.25
+    },
+    {
+     "ch": "港",
+     "t": 20.625
+    },
+    {
+     "ch": "口",
+     "t": 21.0
+    },
+    {
+     "ch": "，",
+     "t": 21.0
+    },
+    {
+     "ch": "风",
+     "t": 21.375
+    },
+    {
+     "ch": "有",
+     "t": 21.75
+    },
+    {
+     "ch": "一",
+     "t": 22.125
+    },
+    {
+     "ch": "点",
+     "t": 22.5
+    },
+    {
+     "ch": "大",
+     "t": 22.875
+    },
+    {
+     "ch": "。",
+     "t": 22.875
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "scene": 5,
+   "kind": "signoff",
+   "tab": "收台",
+   "enter_mode": "rise",
+   "exit_mode": "sink",
+   "t_in": 24.45,
+   "t_out": 29.35,
+   "enter": 0.45,
+   "exit": 0.45,
+   "rect": [
+    170,
+    364,
+    620,
+    100
+   ],
+   "accent": "#c7b3ff",
+   "title": "晚安，星港",
+   "sub": "GOOD NIGHT, STAR HARBOR · 明晚 23:00 再见",
+   "badge": ""
+  }
+ ]
+}
