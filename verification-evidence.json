@@ -24,14 +24,14 @@
   "beats": 40,
   "scenes": 5,
   "bars": 5,
-  "corr": 0.9641,
+  "corr": 0.9609,
   "maxPeakOffsetMs": 16.67,
-  "aggHash": "39a81b04",
-  "lumMean": 0.1347,
+  "aggHash": "153cecdf",
+  "lumMean": 0.1373,
   "rmsMean": 0.4288,
-  "lumMin": 0.0833,
-  "lumMax": 0.1819,
-  "aggHash_run2": "39a81b04"
+  "lumMin": 0.0849,
+  "lumMax": 0.1842,
+  "aggHash_run2": "153cecdf"
  },
  "frames": {
   "t3000": {
@@ -53,17 +53,28 @@
   "t27000": {
    "similarity": 1.0,
    "same_size": true
-  }
+  },
+  "t9000_sha256": "3ee3d0b839ac0ccb2ae6698dbf3522562208abdd15f8b3b1a3760654a7519910"
  },
  "interactions": {
   "play_pause": {
-   "t_after_0.6s": 599.9,
+   "t_after_0.6s": 599.9000000000001,
    "paused": [
-    599.9,
-    599.9
+    616.5999999999999,
+    616.5999999999999
    ],
    "ok": true
-  }
+  },
+  "tab_order": [
+   "btn-play",
+   "btn-replay",
+   "scrub",
+   "btn-mute",
+   "bars",
+   "ticker",
+   "signal",
+   "btn-export"
+  ]
  },
  "screenshots": {
   "shot_1440.png": {
@@ -71,7 +82,7 @@
    "height": 900,
    "scrollWidth": 1440,
    "innerWidth": 1440,
-   "gray_stddev": 31.81,
+   "gray_stddev": 32.25,
    "rendered": true
   },
   "shot_768.png": {
@@ -79,7 +90,7 @@
    "height": 1024,
    "scrollWidth": 768,
    "innerWidth": 768,
-   "gray_stddev": 32.68,
+   "gray_stddev": 32.98,
    "rendered": true
   },
   "shot_390.png": {
@@ -87,13 +98,13 @@
    "height": 844,
    "scrollWidth": 390,
    "innerWidth": 390,
-   "gray_stddev": 38.72,
+   "gray_stddev": 38.91,
    "rendered": true
   }
  },
  "checks": [
   {
-   "name": "layout: all 32 required paths exist",
+   "name": "layout: all 33 required paths exist",
    "ok": true,
    "detail": "[]"
   },
@@ -123,7 +134,7 @@
    "detail": ""
   },
   {
-   "name": "docs: ACCEPTANCE.md quotes the current verify total 73/73",
+   "name": "docs: ACCEPTANCE.md quotes the current verify total 88/88",
    "ok": true,
    "detail": ""
   },
@@ -258,6 +269,21 @@
    "detail": ""
   },
   {
+   "name": "static: visuals.js uses no Math.random / Date.now / new Date (pure function of t)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "audio: noise buffer is seeded 20261231 and audio.js calls no Math.random",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "markup: layer chips start aria-pressed=true with data-layer bars/ticker/signal inside labeled groups",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "verify mode produced a result",
    "ok": true,
    "detail": ""
@@ -265,17 +291,17 @@
   {
    "name": "verify: frames == 900, fps == 30",
    "ok": true,
-   "detail": "{'frames': 900, 'fps': 30, 'durationMs': 30000, 'bpm': 80, 'beats': 40, 'scenes': 5, 'bars': 5, 'corr': 0.9641, 'maxPeakOffsetMs': 16.67, 'aggHash': '39a81b04', 'lumMean': 0.1347, 'rmsMean': 0.4288, 'lumMin': 0.0833, 'lumMax': 0.1819}"
+   "detail": "{'frames': 900, 'fps': 30, 'durationMs': 30000, 'bpm': 80, 'beats': 40, 'scenes': 5, 'bars': 5, 'corr': 0.9609, 'maxPeakOffsetMs': 16.67, 'aggHash': '153cecdf', 'lumMean': 0.1373, 'rmsMean': 0.4288, 'lumMin': 0.0849, 'lumMax': 0.1842}"
   },
   {
    "name": "verify: durationMs == 30000, bpm 80, beats 40, scenes 5, bars 5",
    "ok": true,
-   "detail": "{'frames': 900, 'fps': 30, 'durationMs': 30000, 'bpm': 80, 'beats': 40, 'scenes': 5, 'bars': 5, 'corr': 0.9641, 'maxPeakOffsetMs': 16.67, 'aggHash': '39a81b04', 'lumMean': 0.1347, 'rmsMean': 0.4288, 'lumMin': 0.0833, 'lumMax': 0.1819}"
+   "detail": "{'frames': 900, 'fps': 30, 'durationMs': 30000, 'bpm': 80, 'beats': 40, 'scenes': 5, 'bars': 5, 'corr': 0.9609, 'maxPeakOffsetMs': 16.67, 'aggHash': '153cecdf', 'lumMean': 0.1373, 'rmsMean': 0.4288, 'lumMin': 0.0849, 'lumMax': 0.1842}"
   },
   {
    "name": "verify: visual-energy vs audio-RMS correlation >= 0.85",
    "ok": true,
-   "detail": "0.9641"
+   "detail": "0.9609"
   },
   {
    "name": "verify: every beat's energy peak within 33.34 ms of the beat grid",
@@ -285,17 +311,22 @@
   {
    "name": "verify: aggHash is 8 hex chars",
    "ok": true,
-   "detail": "39a81b04"
+   "detail": "153cecdf"
   },
   {
    "name": "verify: mean luminance in a sane range (0.05..0.6)",
    "ok": true,
-   "detail": "0.1347"
+   "detail": "0.1373"
+  },
+  {
+   "name": "verify: exposure sanity — 0.04 <= lumMin < lumMax <= 0.30 and 0.35 <= rmsMean <= 0.55",
+   "ok": true,
+   "detail": "(0.0849, 0.1842, 0.4288)"
   },
   {
    "name": "verify: second pass aggHash identical (deterministic)",
    "ok": true,
-   "detail": "('39a81b04', '39a81b04')"
+   "detail": "('153cecdf', '153cecdf')"
   },
   {
    "name": "audio proxy: MVVIS.audioRms(t) equals independent Python replica at 6 sample times",
@@ -328,6 +359,31 @@
    "detail": "(530, [0, 80, 480, 260.08000000000004, 323.5999999999999], [0.0, 80.0, 480.0, 260.08000000000004, 323.5999999999999])"
   },
   {
+   "name": "timeline: chapterState(t) equals Python replica at 8 sample times",
+   "ok": true,
+   "detail": "([[2, 0, 0, 0, 0], [2, 0, 0, 0, 0], [2, 0, 0, 0, 0], [1, 2, 0, 0, 0], [1, 1, 2, 0, 0], [1, 1, 2, 0, 0], [1, 1, 1, 1, 2], [1, 1, 1, 1, 2]], [[2, 0, 0, 0, 0], [2, 0, 0, 0, 0], [2, 0, 0, 0, 0], [1, 2, 0, 0, 0], [1, 1, 2, 0, 0], [1, 1, 2, 0, 0], [1, 1, 1, 1, 2], [1, 1, 1, 1, 2]])"
+  },
+  {
+   "name": "twinkle: starAlpha(i,t) equals Python replica (6 stars x 3 times)",
+   "ok": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "karaoke: karaokeProgress(t) equals Python replica at 8 sample times (0..12)",
+   "ok": true,
+   "detail": "([0, 0, 0.5, 2.3999999999999964, 4, 10, 12, 12], [0.0, 0.0, 0.5, 2.3999999999999964, 4.0, 10.0, 12.0, 12.0])"
+  },
+  {
+   "name": "onair: onAirAlpha(t) equals Python replica 0.45 + 0.55*kick at 6 sample times",
+   "ok": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "timeline: chipProgress(t,b) equals Python replica (5 bars x 5 samples)",
+   "ok": true,
+   "detail": "1.5543122344752192e-15"
+  },
+  {
    "name": "frame t=3000 ms: 960x540 and pixel similarity >= 0.985",
    "ok": true,
    "detail": "1.0"
@@ -353,9 +409,19 @@
    "detail": "1.0"
   },
   {
+   "name": "frames: two independent loads of ?clean=1&t=9000 give byte-identical PNG (sha256)",
+   "ok": true,
+   "detail": "('3ee3d0b839ac0ccb', '3ee3d0b839ac0ccb')"
+  },
+  {
+   "name": "assets: poster 960x540, reference 1440x900, five keyframes 960x540",
+   "ok": true,
+   "detail": "{'poster.png': (960, 540), 'reference.png': (1440, 900), 't_3000.png': (960, 540), 't_9000.png': (960, 540), 't_15000.png': (960, 540), 't_21000.png': (960, 540), 't_27000.png': (960, 540)}"
+  },
+  {
    "name": "interaction: play advances t in real time, pause freezes",
    "ok": true,
-   "detail": "{'t_after_0.6s': 599.9, 'paused': [599.9, 599.9], 'ok': True}"
+   "detail": "{'t_after_0.6s': 599.9000000000001, 'paused': [616.5999999999999, 616.5999999999999], 'ok': True}"
   },
   {
    "name": "interaction: scrub to 12000 -> t=12000, timecode 12.000s",
@@ -365,17 +431,17 @@
   {
    "name": "interaction: layer chip '字幕条' toggles flag, aria-pressed and frame hash",
    "ok": true,
-   "detail": "{'flag': False, 'pressed': 'false', 'h0': '3ac67088', 'h1': 'ff23be4d'}"
+   "detail": "{'flag': False, 'pressed': 'false', 'h0': '6d928194', 'h1': '845ebb7c'}"
   },
   {
    "name": "interaction: layer chip '刻度滚条' toggles flag, aria-pressed and frame hash",
    "ok": true,
-   "detail": "{'flag': False, 'pressed': 'false', 'h0': '3ac67088', 'h1': '1f4943ea'}"
+   "detail": "{'flag': False, 'pressed': 'false', 'h0': '6d928194', 'h1': '15b304b1'}"
   },
   {
    "name": "interaction: layer chip '信号层' toggles flag, aria-pressed and frame hash",
    "ok": true,
-   "detail": "{'flag': False, 'pressed': 'false', 'h0': '3ac67088', 'h1': '130dda87'}"
+   "detail": "{'flag': False, 'pressed': 'false', 'h0': '6d928194', 'h1': 'a8d2eb01'}"
   },
   {
    "name": "interaction: mute button toggles muted + aria-pressed",
@@ -395,7 +461,7 @@
   {
    "name": "interaction: replay resets t and starts playing",
    "ok": true,
-   "detail": "({'playing': True, 't': 0}, {'playing': True, 't': 366.6399999999999})"
+   "detail": "({'playing': True, 't': 0}, {'playing': True, 't': 366.5})"
   },
   {
    "name": "interaction: WebAudio supported in this browser and export entry present",
@@ -411,6 +477,11 @@
    "name": "interaction: ?clean=1 hides topbar/hud/footer (canvas only)",
    "ok": true,
    "detail": "{'clean': True, 'top': 'none', 'hud': 'none', 'foot': 'none'}"
+  },
+  {
+   "name": "keyboard: Tab order is play → replay → scrub → mute → bars → ticker → signal → export with a 2px focus ring",
+   "ok": true,
+   "detail": "(['btn-play', 'btn-replay', 'scrub', 'btn-mute', 'bars', 'ticker', 'signal', 'btn-export'], ['solid', '2px', '2px'])"
   },
   {
    "name": "diag: console errors == 0",
@@ -435,7 +506,7 @@
   {
    "name": "viewport 1440x900: screenshot rendered (not blank)",
    "ok": true,
-   "detail": "((1440, 900), 31.81)"
+   "detail": "((1440, 900), 32.25)"
   },
   {
    "name": "viewport 768x1024: no horizontal overflow",
@@ -445,7 +516,7 @@
   {
    "name": "viewport 768x1024: screenshot rendered (not blank)",
    "ok": true,
-   "detail": "((768, 1024), 32.68)"
+   "detail": "((768, 1024), 32.98)"
   },
   {
    "name": "viewport 390x844: no horizontal overflow",
@@ -455,12 +526,27 @@
   {
    "name": "viewport 390x844: screenshot rendered (not blank)",
    "ok": true,
-   "detail": "((390, 844), 38.72)"
+   "detail": "((390, 844), 38.91)"
+  },
+  {
+   "name": "docs: README and ACCEPTANCE quote the measured aggHash / corr / lumMean",
+   "ok": true,
+   "detail": "('153cecdf', '0.9609', '0.1373')"
+  },
+  {
+   "name": "docs: README, ACCEPTANCE, rubric and IMPROVEMENTS quote 88/88",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: IMPROVEMENTS.md records Round 2 root cause, art layer functions and the measured aggHash",
+   "ok": true,
+   "detail": ""
   }
  ],
  "summary": {
-  "total": 73,
-  "passed": 73,
+  "total": 88,
+  "passed": 88,
   "failed": 0,
   "all_passed": true
  },

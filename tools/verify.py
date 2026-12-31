@@ -26,10 +26,10 @@ FRAMES = os.path.join(ROOT, "inputs", "design", "frames")
 PORT = 8089
 KEY_TIMES_MS = [3000, 9000, 15000, 21000, 27000]
 VW, VH = 960, 540
-EXPECTED_TOTAL = 73  # keep in sync with ACCEPTANCE.md / README.md
+EXPECTED_TOTAL = 88  # keep in sync with ACCEPTANCE.md / README.md / rubric.md / IMPROVEMENTS.md
 
 REQUIRED = [
-    "README.md", "LICENSE", "PROVENANCE.md", "rubric.md", "ACCEPTANCE.md", "verification-evidence.json",
+    "README.md", "LICENSE", "PROVENANCE.md", "rubric.md", "ACCEPTANCE.md", "IMPROVEMENTS.md", "verification-evidence.json",
     "task/brief.md", "inputs/audio/score.json", "inputs/audio/synth-spec.md",
     "inputs/captions/cue-sheet.json", "inputs/captions/caption-spec.md",
     "inputs/design/poster.png", "inputs/design/reference.png",
@@ -118,6 +118,35 @@ def bar_state_py(t, b):
         p = (t - b["t_out"]) / X
         return ("out", p, ease_in_out_cubic(p))
     return ("hidden", 0.0, 0.0)
+
+
+def chapter_state_py(t, n):
+    """0 = upcoming, 1 = passed, 2 = current chapter (round-2 HUD strip)."""
+    idx = scene_index_py(t, n)
+    return [1 if i < idx else (2 if i == idx else 0) for i in range(n)]
+
+
+def chip_progress_py(t, b):
+    """Tab chip leads the panel: reaches 1 at 72 % of the enter phase."""
+    ph, p, _ = bar_state_py(t, b)
+    if ph == "in":
+        return ease_out_cubic(min(1.0, max(0.0, p / 0.72)))
+    return 0.0 if ph == "hidden" else 1.0
+
+
+def karaoke_progress_py(kara, t):
+    """Continuous karaoke fill: each of the 12 cells takes 0.375 s (result 0..12)."""
+    return sum(min(1.0, max(0.0, (t - u["t"]) / 0.375)) for u in kara)
+
+
+def star_alpha_py(a, i, t):
+    """Deterministic twinkle multiplier (round-2 night sky)."""
+    return a * 0.78 * (0.72 + 0.28 * math.sin(0.9 * t + 1.7 * i))
+
+
+def on_air_alpha_py(score, t):
+    """ON AIR lamp breathes with the kick envelope."""
+    return 0.45 + 0.55 * levels_py(score, t)["kick"]
 
 
 # ----------------------------------------------------------------------------- CDP browser
@@ -214,6 +243,12 @@ class Browser:
         with open(path, "wb") as f:
             f.write(base64.b64decode(r["data"]))
 
+    def key(self, key, code, vk):
+        for typ in ("rawKeyDown", "keyUp"):
+            self._send("Input.dispatchKeyEvent",
+                       {"type": typ, "key": key, "code": code, "windowsVirtualKeyCode": vk, "nativeVirtualKeyCode": vk},
+                       session=self.session)
+
     def close(self):
         try:
             self.ws.close()
@@ -255,6 +290,12 @@ def serve(directory, port):
 
 def read(rel):
     return open(os.path.join(ROOT, rel), encoding="utf-8").read()
+
+
+def strip_js_comments(src):
+    """Drop /* ... */ and // ... comments so static guards only inspect executable code."""
+    src = re.sub(r"/\*[\s\S]*?\*/", "", src)
+    return re.sub(r"(^|[^:])//[^\n]*", r"\1", src)
 
 
 def main():
@@ -378,6 +419,16 @@ def main():
           and html.count('class="btn chip layer"') == 3 and "onclick=" not in html and html.count("<button") == 7)
     check("css: :focus-visible and prefers-reduced-motion rules present",
           ":focus-visible" in css and "prefers-reduced-motion" in css)
+    vis_src = read("solution/visuals.js")
+    aud_src = read("solution/audio.js")
+    vis_code, aud_code = strip_js_comments(vis_src), strip_js_comments(aud_src)
+    check("static: visuals.js uses no Math.random / Date.now / new Date (pure function of t)",
+          not re.search(r"Math\.random|Date\.now|new Date", vis_code))
+    check("audio: noise buffer is seeded 20261231 and audio.js calls no Math.random",
+          "20261231" in aud_code and not re.search(r"Math\.random", aud_code))
+    check("markup: layer chips start aria-pressed=true with data-layer bars/ticker/signal inside labeled groups",
+          all(('data-layer="%s" aria-pressed="true"' % k) in html for k in ("bars", "ticker", "signal"))
+          and 'aria-label="图层"' in html and 'aria-label="播放控制"' in html)
 
     base = f"http://127.0.0.1:{PORT}/index.html"
     httpd = serve(SOL, PORT)
@@ -400,6 +451,9 @@ def main():
             check("verify: every beat's energy peak within 33.34 ms of the beat grid", res["maxPeakOffsetMs"] <= 33.34, res["maxPeakOffsetMs"])
             check("verify: aggHash is 8 hex chars", bool(re.fullmatch(r"[0-9a-f]{8}", res["aggHash"])), res["aggHash"])
             check("verify: mean luminance in a sane range (0.05..0.6)", 0.05 <= res["lumMean"] <= 0.6, res["lumMean"])
+            check("verify: exposure sanity — 0.04 <= lumMin < lumMax <= 0.30 and 0.35 <= rmsMean <= 0.55",
+                  0.04 <= res["lumMin"] < res["lumMax"] <= 0.30 and 0.35 <= res["rmsMean"] <= 0.55,
+                  (res.get("lumMin"), res.get("lumMax"), res.get("rmsMean")))
             br.go(base + "?verify=1")
             ok2 = br.wait_for("window.__verifyResult", 120.0)
             res2 = json.loads(br.ev("JSON.stringify(window.__verifyResult || null)")) if ok2 else None
@@ -465,6 +519,56 @@ def main():
         check("ticker: offset == (t*64) mod period (period 300..900 px) at 5 sample times",
           300 <= per <= 900 and all(abs(a - b) < 1e-6 for a, b in zip(got_o, exp_o)), (per, got_o, exp_o))
 
+        # ---- round-2 art layer: five more pure functions recomputed in Python ----
+        ct = [0, 2.5, 5.999, 6, 12, 17.9, 24, 29.999]
+        got_ch = json.loads(br.ev("JSON.stringify(" + json.dumps(ct) + ".map(function(x){return window.MVVIS.chapterState(x);}))"))
+        exp_ch = [chapter_state_py(t, 5) for t in ct]
+        check("timeline: chapterState(t) equals Python replica at 8 sample times", got_ch == exp_ch, (got_ch, exp_ch))
+
+        star_i, star_t = [0, 7, 23, 45, 68, 89], [0.0, 7.5, 23.25]
+        star_a = json.loads(br.ev("JSON.stringify(" + json.dumps(star_i) + ".map(function(i){return window.MVVIS.STARS[i].a;}))"))
+        got_st = json.loads(br.ev(
+            "JSON.stringify(" + json.dumps(star_i) + ".map(function(i){return " +
+            json.dumps(star_t) + ".map(function(t){return window.MVVIS.starAlpha(i,t);});}))"))
+        ok_st, worst_st = True, 0.0
+        for i, a, row in zip(star_i, star_a, got_st):
+            for tt, got in zip(star_t, row):
+                exp = star_alpha_py(a, i, tt)
+                worst_st = max(worst_st, abs(got - exp))
+                if abs(got - exp) > 1e-12:
+                    ok_st = False
+        check("twinkle: starAlpha(i,t) equals Python replica (6 stars x 3 times)", ok_st, worst_st)
+
+        kpt = [18.0, 19.5, 19.6875, 20.4, 21.0, 22.875, 23.8, 29.9]
+        got_kp = json.loads(br.ev("JSON.stringify(" + json.dumps(kpt) + ".map(function(x){return window.MVVIS.karaokeProgress(x);}))"))
+        exp_kp = [karaoke_progress_py(kb, t) for t in kpt]
+        ok_kp = all(abs(a - b) < 1e-12 for a, b in zip(got_kp, exp_kp))
+        check("karaoke: karaokeProgress(t) equals Python replica at 8 sample times (0..12)",
+              ok_kp and abs(got_kp[0]) < 1e-12 and abs(got_kp[-1] - 12.0) < 1e-12, (got_kp, exp_kp))
+
+        oat = [0.10, 0.75, 3.00, 12.30, 23.45, 29.90]
+        got_oa = json.loads(br.ev("JSON.stringify(" + json.dumps(oat) + ".map(function(x){return window.MVVIS.onAirAlpha(x);}))"))
+        exp_oa = [on_air_alpha_py(S, t) for t in oat]
+        ok_oa = all(abs(a - b) < 1e-12 for a, b in zip(got_oa, exp_oa))
+        check("onair: onAirAlpha(t) equals Python replica 0.45 + 0.55*kick at 6 sample times", ok_oa, max(abs(a - b) for a, b in zip(got_oa, exp_oa)))
+
+        csamples = []
+        for b in bars:
+            for tt in (b["t_in"] - 0.1, b["t_in"] + b["enter"] / 2, b["t_in"] + 1.0, b["t_out"] + b["exit"] / 2, b["t_out"] + b["exit"] + 0.1):
+                csamples.append((tt, b["id"]))
+        js_chip = json.loads(br.ev(
+            "JSON.stringify(" + json.dumps([[round(t, 6), i] for t, i in csamples]) +
+            ".map(function(p){var b=window.MVVIS.BARS.filter(function(x){return x.id===p[1];})[0];return window.MVVIS.chipProgress(p[0],b);}))"))
+        ok_cp, worst_cp, bad_cp = True, 0.0, None
+        for (tt, bid), got in zip(csamples, js_chip):
+            b = [x for x in bars if x["id"] == bid][0]
+            exp = chip_progress_py(tt, b)
+            worst_cp = max(worst_cp, abs(got - exp))
+            if abs(got - exp) > 1e-9:
+                ok_cp = False
+                bad_cp = (tt, bid, got, exp)
+        check("timeline: chipProgress(t,b) equals Python replica (5 bars x 5 samples)", ok_cp, bad_cp or worst_cp)
+
         # ---------------- 6. keyframe pixel comparison ----------------
         from PIL import Image, ImageChops
         for t in KEY_TIMES_MS:
@@ -481,6 +585,28 @@ def main():
             sim = 1.0 - ratio
             evid["frames"]["t%04d" % t] = {"similarity": round(sim, 5), "same_size": same}
             check("frame t=%d ms: 960x540 and pixel similarity >= 0.985" % t, same and sim >= 0.985, round(sim, 5))
+
+        # screenshot determinism: a second independent load of the same time must give the same PNG bytes
+        import hashlib
+        br.go(f"{base}?clean=1&t=9000")
+        p2 = os.path.join(tempfile.gettempdir(), "sr_det_9000_%d.png" % os.getpid())
+        br.shot(p2)
+        h1 = hashlib.sha256(open(os.path.join(EVID, "verify_t9000.png"), "rb").read()).hexdigest()
+        h2 = hashlib.sha256(open(p2, "rb").read()).hexdigest()
+        try:
+            os.remove(p2)
+        except OSError:
+            pass
+        evid["frames"]["t9000_sha256"] = h1
+        check("frames: two independent loads of ?clean=1&t=9000 give byte-identical PNG (sha256)", h1 == h2, (h1[:16], h2[:16]))
+
+        # design assets: poster 960x540, reference 1440x900, 5 keyframes 960x540
+        from PIL import Image as _Image
+        dims = {p: _Image.open(os.path.join(ROOT, p)).size for p in
+                ["inputs/design/poster.png", "inputs/design/reference.png"] + ["inputs/design/frames/t_%04d.png" % x for x in KEY_TIMES_MS]}
+        ok_dims = (dims["inputs/design/poster.png"] == (VW, VH) and dims["inputs/design/reference.png"] == (1440, 900)
+                   and all(dims["inputs/design/frames/t_%04d.png" % x] == (VW, VH) for x in KEY_TIMES_MS))
+        check("assets: poster 960x540, reference 1440x900, five keyframes 960x540", ok_dims, {k.split("/")[-1]: v for k, v in dims.items()})
 
         # ---------------- 7. interactions ----------------
         inter = {}
@@ -533,6 +659,23 @@ def main():
         br.go(base + "?clean=1&t=21000")
         cl = br.ev("(function(){ var g=function(s){return getComputedStyle(document.querySelector(s)).display;}; return {clean:document.body.classList.contains('clean'), top:g('.topbar'), hud:g('.hud'), foot:g('.footer')}; })()")
         check("interaction: ?clean=1 hides topbar/hud/footer (canvas only)", cl["clean"] is True and cl["top"] == "none" and cl["hud"] == "none" and cl["foot"] == "none", cl)
+
+        # keyboard reachability: real Tab presses through CDP, first stop must show the 2px focus ring
+        br.viewport(1280, 900)
+        br.go(base + "?t=12000")
+        br.ev("(function(){ if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); return true; })()")
+        tab_order, ring = [], None
+        for i in range(8):
+            br.key("Tab", "Tab", 9)
+            time.sleep(0.04)
+            info = br.ev("(function(){var a=document.activeElement; var s=getComputedStyle(a); return [a.id || a.getAttribute('data-layer') || a.tagName, s.outlineStyle, s.outlineWidth, s.outlineOffset];})()")
+            tab_order.append(info[0])
+            if i == 0:
+                ring = info[1:]
+        exp_tab = ["btn-play", "btn-replay", "scrub", "btn-mute", "bars", "ticker", "signal", "btn-export"]
+        check("keyboard: Tab order is play → replay → scrub → mute → bars → ticker → signal → export with a 2px focus ring",
+              tab_order == exp_tab and ring == ["solid", "2px", "2px"], (tab_order, ring))
+        inter["tab_order"] = tab_order
         evid["interactions"] = inter
 
         # ---------------- 8. diagnostics + screenshots ----------------
@@ -563,6 +706,20 @@ def main():
         if br:
             br.close()
         httpd.shutdown()
+
+    # ---------------- 9. docs <-> measured consistency ----------------
+    vm = evid.get("verify_mode") or {}
+    readme, acc, rubric, impro = read("README.md"), read("ACCEPTANCE.md"), read("rubric.md"), read("IMPROVEMENTS.md")
+    agg = vm.get("aggHash", "????????")
+    corr_s = "%.4f" % vm.get("corr", -1)
+    lum_s = "%.4f" % vm.get("lumMean", -1)
+    check("docs: README and ACCEPTANCE quote the measured aggHash / corr / lumMean",
+          bool(vm) and agg in readme and agg in acc and corr_s in readme and corr_s in acc and lum_s in readme and lum_s in acc,
+          (agg, corr_s, lum_s))
+    check("docs: README, ACCEPTANCE, rubric and IMPROVEMENTS quote %d/%d" % (EXPECTED_TOTAL, EXPECTED_TOTAL),
+          all(("%d/%d" % (EXPECTED_TOTAL, EXPECTED_TOTAL)) in d for d in (readme, acc, rubric, impro)))
+    check("docs: IMPROVEMENTS.md records Round 2 root cause, art layer functions and the measured aggHash",
+          all(k in impro for k in ("Round 2", "根因", "chapterState", "chipProgress", "onAirAlpha", agg)))
 
     n_ok = sum(1 for r in results if r["ok"])
     evid["checks"] = results

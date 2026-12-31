@@ -4,7 +4,7 @@
 
 | 文件 / 目录 | 来源 | 许可证 | 可用于训练 / 评测 / 改写 |
 |---|---|---|---|
-| `task/brief.md`、`inputs/audio/synth-spec.md`、`inputs/captions/caption-spec.md`、`rubric.md`、`README.md`、`ACCEPTANCE.md`、`PROVENANCE.md` | 本单原创撰写 | MIT | 是 |
+| `task/brief.md`、`inputs/audio/synth-spec.md`、`inputs/captions/caption-spec.md`、`rubric.md`、`README.md`、`ACCEPTANCE.md`、`PROVENANCE.md`、`IMPROVEMENTS.md` | 本单原创撰写 | MIT | 是 |
 | `inputs/audio/score.json` | `tools/gen_score.py` 生成：固定和弦进行（Dm Bb F C ×2 + Gm A）、固定 MIDI 音高与节奏模板，全程无随机数 | MIT | 是 |
 | `inputs/captions/cue-sheet.json` | `tools/gen_score.py` 生成：固定 5 幕时间轴、5 条字幕条几何与文案、固定卡拉 OK 字格（19.5 s 起每 0.375 s） | MIT | 是 |
 | `solution/data.js` | `tools/build_data_js.py` 由 `score.json` + `cue-sheet.json` 机械打包（完全一致） | MIT | 是 |

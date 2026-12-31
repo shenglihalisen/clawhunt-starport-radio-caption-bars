@@ -40,3 +40,12 @@
 1. 零依赖：原生 HTML/CSS/JS；无 npm、无音频库、无采样、无位图、无 CDN、无外部字体；`file://` 与 `python -m http.server` 都能跑。
 2. 不得修改 `inputs/`；`solution/data.js` 由 `tools/build_data_js.py` 从 `score.json` + `cue-sheet.json` 生成且完全一致。
 3. 画面和音频都必须只由 `score.json` + `cue-sheet.json` + 固定种子决定，不允许 `Math.random()` / `Date.now()` 参与渲染。
+
+## 打磨记录（Round 2 · 参考成品美术层与验收扩充）
+
+> 详见仓库根 `IMPROVEMENTS.md`；此处只列对 R1–R11 的**增补**，不改变任何既有契约。
+
+- **R2 增补（夜景细节）**：星点闪烁 `starAlpha(i,t)`、月亮 6 处月海 `MOON_CRATERS`、双层山脊 `ridgeY(x,k)`、海岸雾、2 个浮标红灯、x=880 灯塔（塔身 + 摆动光束）；HUD 顶部新增 `ON AIR` 灯（`onAirAlpha(t) = 0.45 + 0.55·L.kick`）与 5 段章节条（`chapterState(t)`）。
+- **R5 / R6 增补（字幕条细节）**：面板内描边、顶部高光、斜向光泽扫过、右上注册刻度、主持头像外圈、入场生长细线；顶部徽标（tab）按 `chipProgress(t,b)` 领先面板入场（72% 入场进度到位）；卡拉 OK 字下新增连续下划条（`karaokeProgress(t)`，每字 0.375 s）。
+- **R10 增补（验收）**：`tools/verify.py` 断言 73 → 88 条，新增 5 个美术层纯函数的 Python 独立复算、`visuals.js` / `audio.js` 无随机源、Tab 焦点顺序与 2px 焦点环、两次加载截图 SHA-256 一致、设计资产尺寸、曝光范围与「文档 ↔ 实测」一致性；参考帧 / 海报 / 参考图已同步重拍。
+- **未变**：`score.json`、`cue-sheet.json`、`data.js`、`audio.js`、`app.js`、`index.html`、`styles.css`；`tickerPeriod = 530 px`。

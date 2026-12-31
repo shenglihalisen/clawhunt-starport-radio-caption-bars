@@ -24,6 +24,7 @@
 starport-radio-caption-bars/
 ├─ README.md                       本文件
 ├─ ACCEPTANCE.md                   五条验收标准逐条自查
+├─ IMPROVEMENTS.md                 迭代打磨记录（Round 2：根因 / 改动 / 复验 / 回滚）
 ├─ task/brief.md                   原始需求 R1–R11，三轮演进
 ├─ inputs/
 │  ├─ audio/score.json             乐谱：80 BPM、10 小节、40 拍点、158 事件（pad/bass/kick/snare/hat/arp）
@@ -36,7 +37,7 @@ starport-radio-caption-bars/
 ├─ solution/                       零依赖参考成品
 │  ├─ index.html                   顶栏 + 960×540 画布 + 控制条（播放/重播/滑杆/时间码/静音/三图层/导出/状态）
 │  ├─ styles.css                   深色主题、.clean 模式
-│  ├─ visuals.js                   renderFrame(ctx,t,layers) 纯函数渲染 + 包络/audioRms/bandEnv/调度逻辑/frameStats
+│  ├─ visuals.js                   renderFrame(ctx,t,layers) 纯函数渲染 + 包络/audioRms/bandEnv/调度逻辑/frameStats + Round 2 美术层纯函数
 │  ├─ audio.js                     Web Audio 排程合成（无采样；噪声 buffer 种子 20261231）
 │  ├─ app.js                       rAF 时钟、控件、verifyRun（900 帧离线）、exportWebm、window.__mv、diag
 │  ├─ data.js                      由 inputs/ 的 score.json + cue-sheet.json 生成
@@ -45,7 +46,7 @@ starport-radio-caption-bars/
 │  ├─ gen_score.py                 乐谱 + 字幕条调度表生成器
 │  ├─ build_data_js.py             两个 JSON → solution/data.js
 │  ├─ capture_frames.py            重拍 5 张参考关键帧、海报与整页参考图（CDP，960×540）
-│  └─ verify.py                    验收脚本（独立复算 + 两次 900 帧自检 + 关键帧像素比对 + 交互 + 三档视口）
+│  └─ verify.py                    验收脚本（独立复算 + 两次 900 帧自检 + 关键帧像素比对 + 交互 + 键盘 + 三档视口 + 文档一致性）
 ├─ evidence/                       三档视口截图与关键帧复验图
 ├─ rubric.md                       评分器（V / F / Q 三表 + 反向检查）
 ├─ PROVENANCE.md · LICENSE         来源、授权、MIT
@@ -73,15 +74,15 @@ URL 参数：`?t=21000` 定格、`?clean=1` 只留画布、`?verify=1` 900 帧�
 ## 验收（一键复现）
 
 ```sh
-python tools/verify.py          # 全量（含两次 900 帧自检，约 40–60 s）
+python tools/verify.py          # 全量（含两次 900 帧自检，约 45–90 s，视机器而定）
 python tools/verify.py --layout # 只检查必需路径
 python tools/capture_frames.py  # 可选：重拍 5 张参考关键帧、海报与整页参考图
 ```
 
 依赖：Python 3.10+、`pillow`、`websocket-client`、本机 Chromium 内核浏览器（Edge / Chrome，可用 `VERIFY_BROWSER` 指定路径）。
-成功时末行打印 `ALL CHECKS PASSED (73/73)`，并覆盖写入 `verification-evidence.json`。
+成功时末行打印 `ALL CHECKS PASSED (88/88)`，并覆盖写入 `verification-evidence.json`。
 
-最近一次结果：**73 / 73 通过**（见 `verification-evidence.json` 的 `summary` 字段）。
+最近一次结果：**88 / 88 通过**（见 `verification-evidence.json` 的 `summary` 字段）。
 
 ## 关键实测数字
 
@@ -89,16 +90,21 @@ python tools/capture_frames.py  # 可选：重拍 5 张参考关键帧、海报�
 |---|---|
 | 乐谱 | 80 BPM · 10 小节（Dm Bb F C ×2 + Gm A）· 40 拍（k×0.75 s）· 158 事件（pad 10 / bass 20 / kick 20 / snare 20 / hat 40 / arp 48）· 总长 30.0 s |
 | 字幕条调度表 | 5 幕 × 6.0 s · 5 条字幕条（入 0.45 s，出 0.35 s，落版出 0.45 s）· 卡拉 OK 12 字格（19.5 s 起，0.375 s/格）· 刻度滚条周期 530 px、64 px/s |
-| 离线自检（`?verify=1`） | 900 帧 / 30 fps / `corr = 0.9641`（阈值 ≥ 0.85）/ `maxPeakOffsetMs = 16.67`（≤ 33.34）/ `aggHash = 39a81b04` / `lumMean 0.1347`、`rmsMean 0.4288`、`lumMin 0.0833`、`lumMax 0.1819` |
-| 确定性 | 两次完整 900 帧运行 `aggHash = 39a81b04` 完全相同 |
+| 离线自检（`?verify=1`） | 900 帧 / 30 fps / `corr = 0.9609`（阈值 ≥ 0.85）/ `maxPeakOffsetMs = 16.67`（≤ 33.34）/ `aggHash = 153cecdf` / `lumMean 0.1373`、`rmsMean 0.4288`、`lumMin 0.0849`、`lumMax 0.1842` |
+| 确定性 | 两次完整 900 帧运行 `aggHash = 153cecdf` 完全相同；两次独立加载 `?clean=1&t=9000` 截图 SHA-256 相同 |
 | 关键帧逐像素 | `t=3000 / 9000 / 15000 / 21000 / 27000 ms` 与参考帧相似度 **1.00000**（960×540，0 像素不匹配） |
-| 交互 | 播放 0.6 s → t ≈ 600.0 ms；暂停冻结；滑杆 12000 → `12.000s`；三图层开关各自改变帧哈希；静音 / Space / ←→ / 重播 / `?t` 夹取 / `?clean=1` 全过 |
-| 视口 | 1440 / 768 / 390 无横向溢出（scrollWidth == innerWidth）、截图非空（灰度标准差 31.81 / 32.68 / 38.72） |
+| 交互与键盘 | 播放 0.6 s → t ≈ 600.0 ms；暂停冻结；滑杆 12000 → `12.000s`；三图层开关各自改变帧哈希；静音 / Space / ←→ / 重播 / `?t` 夹取 / `?clean=1` 全过；真实按 Tab 顺序 `播放 → 重播 → 滑杆 → 静音 → 字幕条 → 刻度滚条 → 信号层 → 导出`，首个焦点 `outline: solid 2px`（offset 2px） |
+| 视口 | 1440 / 768 / 390 无横向溢出（scrollWidth == innerWidth）、截图非空（灰度标准差 32.25 / 32.98 / 38.91） |
+| 文档一致性 | README / ACCEPTANCE 中的 `aggHash / corr / lumMean` 与本次实测逐项相等；`IMPROVEMENTS.md` 记录 Round 2 根因与改动 |
+
+## 打磨记录
+
+- **Round 2（当前）**：见 [IMPROVEMENTS.md](IMPROVEMENTS.md)。根因是初版美术层偏平、字幕条缺「正在播出」语义与连续进度、验收未覆盖新美术层与键盘可达性；本轮新增港口中景层次（山脊 / 海岸雾 / 灯塔光束 / 浮标 / 月海 / 星点闪烁）、HUD 的 ON AIR 灯与 5 段章节条、面板内描边 / 高光 / 光泽扫过 / 注册刻度、卡拉 OK 连续下划条、徽标领先入场（`chipProgress`），断言 73 → 88 条；乐谱、音频、时间轴与 R1–R11 契约未变。
 
 ## 几个取舍
 
 - 调度表独立于乐谱：`score.json` 只管声音（158 事件），`cue-sheet.json` 只管 5 条字幕条的入出场、几何与卡拉 OK 字格；两者都只由固定规则生成，没有随机数。
-- 字幕条是「可复算的契约」：每条字幕条的 `rect`、`t_in/t_out`、`enter/exit`、文案与强调色都写在 `cue-sheet.json`，`tools/verify.py` 用 Python 独立复算 `barState / karaokeLit / sceneIndexAt / tickerOffset` 与页面结果逐项比对。
+- 字幕条是「可复算的契约」：每条字幕条的 `rect`、`t_in/t_out`、`enter/exit`、文案与强调色都写在 `cue-sheet.json`，`tools/verify.py` 用 Python 独立复算 `barState / karaokeLit / sceneIndexAt / tickerOffset` 与页面结果逐项比对；Round 2 美术层的 `chapterState / starAlpha / karaokeProgress / onAirAlpha / chipProgress` 同样由 Python 独立复算。
 - 卡拉 OK 的标点不单独占格：`，` 与 `口` 同刻、`。` 与 `大` 同刻（12 字格、10 个汉字各占 0.375 s）。
 - 台名、频率、主持人、节目与听众均为虚构示例，不对应任何真实电台、频率或人物。
 
@@ -111,7 +117,7 @@ python tools/capture_frames.py  # 可选：重拍 5 张参考关键帧、海报�
 ## 说明
 
 - 5 幕由 `cue-sheet.json` 的 `scenes` 决定：`sceneIndexAt(t) = min(4, ⌊t/6⌋)`；每条字幕条只在所属幕内出现。
-- 图层：`bars`（字幕条）、`ticker`（顶部频率刻度 + 底部滚动字幕带）、`signal`（48 根信号谱柱 + 塔顶拍点信号环 + 能量光晕）；HUD 与港口夜景始终绘制。
+- 图层：`bars`（字幕条）、`ticker`（顶部频率刻度 + 底部滚动字幕带）、`signal`（48 根信号谱柱 + 塔顶拍点信号环 + 能量光晕）；HUD（含 ON AIR 灯与 5 段章节条）与港口夜景（含山脊 / 灯塔 / 浮标 / 月海 / 闪烁星点）始终绘制。
 - 缓动只有 `easeOutCubic`（入场）和 `easeInOutCubic`（退场）两条。
 - 全部文案与时间见 `inputs/captions/cue-sheet.json`。
 
